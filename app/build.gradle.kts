@@ -9,13 +9,15 @@ android {
 
     defaultConfig {
         applicationId = "dev.openai.rtgilab"
+
         minSdk = 26
         targetSdk = 35
+
         versionCode = 1
         versionName = "0.1"
 
         ndk {
-            abiFilters += listOf("arm64-v8a")
+            abiFilters += "arm64-v8a"
         }
 
         externalNativeBuild {
@@ -23,6 +25,21 @@ android {
                 cppFlags += "-std=c++20"
             }
         }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     externalNativeBuild {
