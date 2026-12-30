@@ -1,51 +1,28 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-android {
-    namespace = "dev.openai.rtgilab"
-    compileSdk = 35
+    <uses-feature
+        android:name="android.hardware.vulkan.version"
+        android:version="0x00403000"
+        android:required="false" />
 
-    defaultConfig {
-        applicationId = "dev.openai.rtgilab"
+    <application
+        android:allowBackup="false"
+        android:label="RTGI Lab"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:hardwareAccelerated="true">
 
-        minSdk = 26
-        targetSdk = 35
+        <activity
+            android:name="dev.openai.rtgilab.MainActivity"
+            android:exported="true">
 
-        versionCode = 1
-        versionName = "0.1"
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
-        ndk {
-            abiFilters += "arm64-v8a"
-        }
+        </activity>
 
-        externalNativeBuild {
-            cmake {
-                cppFlags += "-std=c++20"
-            }
-        }
-    }
+    </application>
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
-}
+</manifest>
